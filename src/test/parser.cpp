@@ -8,13 +8,13 @@ using namespace std;
 
 void expect_parse_success(const string& source) {
     Parser parser(lex(source));
-    parser.parse();
+    parser.parseProgram();
 }
 
 void expect_parse_error(const string& source, const string& expected) {
     try {
         Parser parser(lex(source));
-        parser.parse();
+        parser.parseProgram();
     } catch (const runtime_error& error) {
         if (error.what() != expected) {
             throw runtime_error("Unexpected parser error: " + string(error.what()));
@@ -46,11 +46,11 @@ void test_wrong_let_token() {
 }
 
 void test_out_requires_value_on_same_line() {
-    expect_parse_error("out\nvalue", "Line 1: Expected variable or number after out");
+    expect_parse_error("out\nvalue", "Line 1: Expected expression");
 }
 
 void test_out_rejects_unsupported_value() {
-    expect_parse_error("out =", "Line 1: Expected variable or number after out");
+    expect_parse_error("out =", "Line 1: Expected number or variable");
 }
 
 void test_rejects_extra_token_on_statement_line() {
