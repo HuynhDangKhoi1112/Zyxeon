@@ -7,6 +7,7 @@
 #include <string>
 #include <string_view>
 #include <vector>
+#include <stdexcept>
 
 using namespace std;
 
@@ -82,8 +83,10 @@ vector<Token> lex(string_view src) {
         }
 
         if (!matched) {
-            cerr << "Error at line " << line << ": '" << c << "'\n";
-            break;
+            throw runtime_error(
+                "Lexical error at line " + to_string(line) +
+                ": unexpected character '" + string(1, c) + "'"
+            );
         }
     }
 
