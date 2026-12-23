@@ -28,6 +28,14 @@ struct Rule {
     regex pattern;
 };
 
+const vector<Rule> rules = {
+        {TokenKind::KwLet,    regex(R"(^let\b)")},
+        {TokenKind::KwOut,    regex(R"(^out\b)")},
+        {TokenKind::Ident,  regex(R"(^[A-Za-z_][A-Za-z0-9_]*)")},
+        {TokenKind::Number, regex(R"(^[0-9]+)")},
+        {TokenKind::Assign, regex(R"(^=)")},
+};
+
 const char* token_name(TokenKind k) {
     switch (k) {
         case TokenKind::KwLet:    return "KwLet";
@@ -40,15 +48,7 @@ const char* token_name(TokenKind k) {
     return "Unknown";
 }
 
-vector<Token> lex_phase1(string_view src) {
-    const vector<Rule> rules = {
-        {TokenKind::KwLet,    regex(R"(^let\b)")},
-        {TokenKind::KwOut,    regex(R"(^out\b)")},
-        {TokenKind::Ident,  regex(R"(^[A-Za-z_][A-Za-z0-9_]*)")},
-        {TokenKind::Number, regex(R"(^[0-9]+)")},
-        {TokenKind::Assign, regex(R"(^=)")},
-    };
-
+vector<Token> lex(string_view src) {
     vector<Token> tokens;
     size_t pos = 0;
     int line = 1;
@@ -80,7 +80,7 @@ vector<Token> lex_phase1(string_view src) {
         }
 
         if (!matched) {
-            cerr << "Loi tu vung tai dong " << line << ": '" << c << "'\n";
+            cerr << "Error at line " << line << ": '" << c << "'\n";
             break;
         }
     }
@@ -90,22 +90,5 @@ vector<Token> lex_phase1(string_view src) {
 }
 
 int main(int argc, char* argv[]) {
-    string path = (argc > 1) ? argv[1] : "main.zyx";
-
-    ifstream file(path);
-    if (!file.is_open()) {
-        cerr << "Khong mo duoc file: " << path << "\n";
-        return 1;
-    }
-
-    ostringstream buffer;
-    buffer << file.rdbuf();
-    string code = buffer.str();
-
-    auto tokens = lex_phase1(code);
-
-    for (const auto& t : tokens) {
-        cout << token_name(t.kind) << " (" << t.lexeme << ") line " << t.line << "\n";
-    }
-    return 0;
+  return 0;
 }
