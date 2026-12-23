@@ -1,13 +1,16 @@
 #include "../lexer.h"
+
 #include <iostream>
 #include <stdexcept>
 #include <string>
 #include <vector>
+
 void expect_tokens(const string& source, const vector<Token>& expected) {
     const vector<Token> actual = lex(source);
     if (actual.size() != expected.size()) {
         throw runtime_error("Unexpected number of tokens");
     }
+
     for (size_t i = 0; i < expected.size(); ++i) {
         if (actual[i].kind != expected[i].kind ||
             actual[i].lexeme != expected[i].lexeme ||
@@ -16,6 +19,7 @@ void expect_tokens(const string& source, const vector<Token>& expected) {
         }
     }
 }
+
 void expect_lex_error(const string& source, const string& expected) {
     try {
         (void)lex(source);
@@ -25,8 +29,10 @@ void expect_lex_error(const string& source, const string& expected) {
         }
         return;
     }
+
     throw runtime_error("Expected a lexical error");
 }
+
 void test_normal_tokenization() {
     expect_tokens("let count = 42\nout count", {
         {TokenKind::KwLet, "let", 1},
@@ -38,6 +44,7 @@ void test_normal_tokenization() {
         {TokenKind::Eof, "", 2},
     });
 }
+
 void test_keyword_boundaries_and_identifiers() {
     expect_tokens("letx letter out2 _value name_2 007", {
         {TokenKind::Ident, "letx", 1},
@@ -49,20 +56,24 @@ void test_keyword_boundaries_and_identifiers() {
         {TokenKind::Eof, "", 1},
     });
 }
+
 void test_whitespace_and_eof_line() {
     expect_tokens(" \t\r\nlet\n\n", {
         {TokenKind::KwLet, "let", 2},
         {TokenKind::Eof, "", 4},
     });
 }
+
 void test_empty_input() {
     expect_tokens("", {
         {TokenKind::Eof, "", 1},
     });
 }
+
 void test_unexpected_character_reports_line() {
     expect_lex_error("let ok = 1\n@", "Lexical error at line 2: unexpected character '@'");
 }
+
 int main() {
     try {
         test_normal_tokenization();
@@ -74,6 +85,7 @@ int main() {
         cerr << "Lexer test failed: " << error.what() << '\n';
         return 1;
     }
+
     cout << "Lexer tests passed\n";
     return 0;
 }
