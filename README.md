@@ -46,7 +46,8 @@ The following syntax is provisional and may change
 during development.
 
 ```zyxeon
-
+let a = 100
+out a
 ```
 
 ## Compiler Architecture
