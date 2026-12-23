@@ -6,6 +6,7 @@
 #include <string>
 #include <string_view>
 #include <stdexcept>
+#include <ostream>
 
 enum class TokenKind {
     LET, IDENT, ASSIGN, NUM_VALUE, OUT, EOL
@@ -17,6 +18,25 @@ struct Token {
     TokenKind kind;
     TokenValue value;
 };
+
+inline std::ostream& operator<<(std::ostream& out, const Token& token) {
+    switch (token.kind) {
+        case TokenKind::LET:       out << "LET"; break;
+        case TokenKind::IDENT:     out << "IDENT"; break;
+        case TokenKind::ASSIGN:    out << "ASSIGN"; break;
+        case TokenKind::NUM_VALUE: out << "NUM_VALUE"; break;
+        case TokenKind::OUT:       out << "OUT"; break;
+        case TokenKind::EOL:       out << "EOL"; break;
+    }
+
+    if (const auto* text = std::get_if<std::string>(&token.value)) {
+        out << '(' << *text << ')';
+    } else if (const auto* number = std::get_if<int>(&token.value)) {
+        out << '(' << *number << ')';
+    }
+
+    return out;
+}
 
 inline std::vector<Token> tokenize(std::string_view src) {
     // Match identifier and integer tokens at the current position. Using
