@@ -9,6 +9,7 @@ target_sources(Program
 )
 
 include(CTest)
+
 if(BUILD_TESTING)
 	add_executable(LexerTests src/test/lexer.cpp)
 	target_compile_features(LexerTests PRIVATE cxx_std_17)
