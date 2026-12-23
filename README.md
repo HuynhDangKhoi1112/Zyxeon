@@ -1,3 +1,6 @@
+<img width="720" height="256" alt="zyxeon-logo" src="https://github.com/user-attachments/assets/07d29fac-3bd4-4d96-9eb2-09a61b13fbcf" />
+
+
 # Zyxeon
 
 **A modern compiled programming language built from scratch.**
