@@ -1,5 +1,7 @@
+#include <fstream>
 #include <iostream>
 #include <regex>
+#include <sstream>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -87,8 +89,19 @@ vector<Token> lex_phase1(string_view src) {
     return tokens;
 }
 
-int main() {
-    string code = "let a = 100\nout a\n";
+int main(int argc, char* argv[]) {
+    string path = (argc > 1) ? argv[1] : "main.zyx";
+
+    ifstream file(path);
+    if (!file.is_open()) {
+        cerr << "Khong mo duoc file: " << path << "\n";
+        return 1;
+    }
+
+    ostringstream buffer;
+    buffer << file.rdbuf();
+    string code = buffer.str();
+
     auto tokens = lex_phase1(code);
 
     for (const auto& t : tokens) {
