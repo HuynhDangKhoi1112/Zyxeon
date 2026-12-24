@@ -43,8 +43,7 @@ inline std::ostream& operator<<(std::ostream& out, const Token& token) {
 }
 
 inline std::vector<Token> tokenize(std::string_view src) {
-    // Match identifier and integer tokens at the current position. Using
-    // match_continuous keeps the lexer from silently skipping bad characters.
+    // Identify and interger regex
     static const std::regex identifierPattern(R"([A-Za-z_][A-Za-z0-9_]*)");
     static const std::regex integerPattern(R"([0-9]+)");
 
