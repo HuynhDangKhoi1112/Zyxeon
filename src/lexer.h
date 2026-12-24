@@ -5,6 +5,8 @@
 #include <regex>
 #include <string>
 #include <string_view>
+#include <cstdint>
+#include <limits>
 #include <stdexcept>
 #include <ostream>
 
@@ -12,7 +14,7 @@ enum class TokenKind {
     LET, IDENT, ASSIGN, NUM_VALUE, OUT, EOL
 };
 
-using TokenValue = std::variant<std::string, int, std::monostate>;
+using TokenValue = std::variant<std::string, std::uint32_t, std::monostate>;
 
 struct Token {
     TokenKind kind;
@@ -33,7 +35,7 @@ inline std::ostream& operator<<(std::ostream& out, const Token& token) {
 
     if (const auto* text = std::get_if<std::string>(&token.value)) {
         out << '(' << *text << ')';
-    } else if (const auto* number = std::get_if<int>(&token.value)) {
+    } else if (const auto* number = std::get_if<std::uint32_t>(&token.value)) {
         out << '(' << *number << ')';
     }
 
@@ -88,7 +90,11 @@ inline std::vector<Token> tokenize(std::string_view src) {
         if (std::regex_search(remaining, match, integerPattern,
                               std::regex_constants::match_continuous)) {
             try {
-                tokens.push_back({TokenKind::NUM_VALUE, std::stoi(match.str()), tokenLine, tokenColumn});
+                const unsigned long long number = std::stoull(match.str());
+                if (number > std::numeric_limits<std::uint32_t>::max()) {
+                    throw std::out_of_range("integer literal is out of range");
+                }
+                tokens.push_back({TokenKind::NUM_VALUE, static_cast<std::uint32_t>(number), tokenLine, tokenColumn});
             } catch (const std::out_of_range&) {
                 throw std::runtime_error("integer literal is out of range at " +
                                          std::to_string(tokenLine) + ':' + std::to_string(tokenColumn));

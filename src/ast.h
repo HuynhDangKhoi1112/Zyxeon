@@ -22,9 +22,9 @@ public:
 
 class ValueNode : public Node {
 public:
-    std::variant<int> value; // Use std::variant because there will be more than a type
+    std::variant<std::uint32_t> value; // Use std::variant because there will be more than a type
 
-    explicit ValueNode(std::variant<int> value) : value(value) {}
+    explicit ValueNode(std::variant<std::uint32_t> value) : value(value) {}
 };
 
 class IdentNode : public Node {
@@ -44,8 +44,8 @@ class OutStmt : public Node {
 public:
     std::variant<ValueNode, IdentNode> value;
 
-    explicit OutStmt(int number)
-        : value(std::in_place_type<ValueNode>, std::variant<int>{number}) {}
+    explicit OutStmt(std::uint32_t number)
+        : value(std::in_place_type<ValueNode>, std::variant<std::uint32_t>{number}) {}
 
     explicit OutStmt(std::string ident)
         : value(std::in_place_type<IdentNode>, std::move(ident)) {}
@@ -75,7 +75,7 @@ inline void print_ast_node(const Node& node, std::ostream& out, std::size_t dept
         out << indent << "OutStmt\n";
         std::visit([&](const auto& value) { print_ast_node(value, out, depth + 1); }, stmt->value);
     } else if (const auto* value = dynamic_cast<const ValueNode*>(&node)) {
-        out << indent << "Value(" << std::get<int>(value->value) << ")\n";
+        out << indent << "Value(" << std::get<std::uint32_t>(value->value) << ")\n";
     } else if (const auto* ident = dynamic_cast<const IdentNode*>(&node)) {
         out << indent << "Identifier(" << ident->ident << ")\n";
     } else {

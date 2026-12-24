@@ -96,7 +96,7 @@ private:
             fail("expected an identifier or integer after '='");
         }
         if (value->kind == TokenKind::NUM_VALUE) {
-            const int number = std::get<int>(advance().value);
+            const std::uint32_t number = std::get<std::uint32_t>(advance().value);
             statement->value = std::make_unique<ValueNode>(number);
         } else if (value->kind == TokenKind::IDENT) {
             const std::string source = std::get<std::string>(advance().value);
@@ -121,7 +121,7 @@ private:
         }
 
         if (value->kind == TokenKind::NUM_VALUE) {
-            const int number = std::get<int>(advance().value);
+            const std::uint32_t number = std::get<std::uint32_t>(advance().value);
             return std::make_unique<OutStmt>(number);
         }
 
@@ -140,7 +140,7 @@ private:
 
             if (const auto* text = std::get_if<std::string>(&token->value)) {
                 error << " '" << *text << '\'';
-            } else if (const auto* number = std::get_if<int>(&token->value)) {
+            } else if (const auto* number = std::get_if<std::uint32_t>(&token->value)) {
                 error << ' ' << *number;
             }
         }
