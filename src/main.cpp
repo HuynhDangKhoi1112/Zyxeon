@@ -8,6 +8,7 @@ const char* src = R"(
 let b = 1000
 let a = b
 out a
+out b
 )";
 
 int main() {
