@@ -3,7 +3,8 @@
 #include "parser.h"
 
 const char* src = R"(
-let a = 123
+let b = 1000
+let a = b
 out a
 )";
 

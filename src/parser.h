@@ -88,13 +88,22 @@ private:
         expect(TokenKind::LET);
         const Token& name = expect(TokenKind::IDENT);
         expect(TokenKind::ASSIGN);
-        const Token& number = expect(TokenKind::NUM_VALUE);
-
         auto statement = std::make_unique<LetStmt>();
         statement->ident = std::make_unique<IdentNode>(
             std::get<std::string>(name.value));
-        statement->value = std::make_unique<ValueNode>(
-            std::get<int>(number.value));
+        const Token* value = peek();
+        if (value == nullptr) {
+            fail("expected an identifier or integer after '='");
+        }
+        if (value->kind == TokenKind::NUM_VALUE) {
+            const int number = std::get<int>(advance().value);
+            statement->value = std::make_unique<ValueNode>(number);
+        } else if (value->kind == TokenKind::IDENT) {
+            const std::string source = std::get<std::string>(advance().value);
+            statement->value = std::make_unique<IdentNode>(source);
+        } else {
+            fail("expected an identifier or integer after '='");
+        }
         return statement;
     }
 

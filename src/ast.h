@@ -37,7 +37,7 @@ public:
 class LetStmt : public Node {
 public:
     std::unique_ptr<IdentNode> ident;
-    std::unique_ptr<ValueNode> value;
+    std::variant<std::unique_ptr<ValueNode>, std::unique_ptr<IdentNode>> value;
 };
 
 class OutStmt : public Node {
@@ -67,8 +67,10 @@ inline void print_ast_node(const Node& node, std::ostream& out, std::size_t dept
         out << indent << "LetStmt\n";
         if (stmt->ident) print_ast_node(*stmt->ident, out, depth + 1);
         else out << std::string((depth + 1) * 2, ' ') << "<null identifier>\n";
-        if (stmt->value) print_ast_node(*stmt->value, out, depth + 1);
-        else out << std::string((depth + 1) * 2, ' ') << "<null value>\n";
+        std::visit([&](const auto& value) {
+            if (value) print_ast_node(*value, out, depth + 1);
+            else out << std::string((depth + 1) * 2, ' ') << "<null value>\n";
+        }, stmt->value);
     } else if (const auto* stmt = dynamic_cast<const OutStmt*>(&node)) {
         out << indent << "OutStmt\n";
         std::visit([&](const auto& value) { print_ast_node(value, out, depth + 1); }, stmt->value);
