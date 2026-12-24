@@ -1,1 +1,9 @@
 build/
+
+# Generated LLVM IR and native executable
+/output.ll
+/zyxeon_program
+
+# Crash dumps
+core
+core.*
