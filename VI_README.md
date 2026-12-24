@@ -11,7 +11,7 @@ Dự án vẫn đang ở giai đoạn phát triển rất sớm nên hiện tạ
 Phát triển Zyxeon thành một ngôn ngữ lập trình có thể sử dụng được qua các cột mốc:
 
 - [x] Bộ phân tích từ vựng (lexer)
-- [ ] Bộ phân tích cú pháp (parser)
+- [x] Bộ phân tích cú pháp (parser)
 - [ ] Phân tích ngữ nghĩa (semantic analysis)
 - [ ] Backend
 - [ ] Bản beta
