@@ -14,7 +14,7 @@ The project is in very early development so we have nothing to say more here.
 Build Zyxeon into a usable programming language through these milestones:
 
 - [x] Lexer
-- [ ] Parser
+- [x] Parser
 - [ ] Semantic analysis
 - [ ] Backend
 - [ ] Beta release
