@@ -1,8 +1,8 @@
 #include <iostream>
 #include "parser.h"
+#include "semantic_analysis.h"
 
 const char* src = R"(
-let b = 1000
 let a = b
 out a
 )";
@@ -24,6 +24,15 @@ int main() {
     Parser parser(tokens);
     ParentNode& program_ast = parser.parse();
     print_ast(program_ast);
+
+    SemanticAnalysis semantic_analysis(program_ast);
+    try {
+        semantic_analysis.analysis();
+        std::cout << "Semantic analysis passed.\n";
+    } catch (const std::runtime_error& error) {
+        std::cerr << "Semantic analysis failed: " << error.what() << '\n';
+        return 1;
+    }
 
     return 0;
 }

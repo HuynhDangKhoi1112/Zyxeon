@@ -15,7 +15,7 @@ Build Zyxeon into a usable programming language through these milestones:
 
 - [x] Lexer
 - [x] Parser
-- [ ] Semantic analysis
+- [x] Semantic analysis
 - [ ] Backend
 - [ ] Beta release
 - [ ] Early 0.1 release
